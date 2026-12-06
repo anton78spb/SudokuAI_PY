@@ -7,6 +7,7 @@
 """
 
 import sys
+import time
 from pathlib import Path
 
 
@@ -94,10 +95,15 @@ def main():
         print("=" * 23)
         print_board(board, f"Задание: {path.name}")
         solved = [row[:] for row in board]
-        if solve(solved):
+        start = time.perf_counter()
+        ok = solve(solved)
+        elapsed = time.perf_counter() - start
+        if ok:
             print_board(solved, f"Решение: {path.name}")
+            print(f"Время решения: {elapsed * 1000:.3f} мс\n")
         else:
-            print(f"Решение не найдено: {path.name}\n")
+            print(f"Решение не найдено: {path.name}")
+            print(f"Время поиска: {elapsed * 1000:.3f} мс\n")
 
 
 if __name__ == "__main__":
